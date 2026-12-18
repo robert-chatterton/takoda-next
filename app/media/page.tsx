@@ -4,12 +4,9 @@ import Link from 'next/link';
 import { Award as AwardIcon } from 'lucide-react';
 import { AWARDS } from '../awards';
 import { IconLink } from '../components/IconLink';
+import { PageHero } from '../components/PageHero';
 import { SocialCards } from '../components/SocialLinks';
-import {
-  ARTIST_NAME,
-  BLOB_STORAGE_URL,
-  INQUIRY_FORM_URL,
-} from '../constants';
+import { ARTIST_NAME, BLOB_STORAGE_URL, INQUIRY_FORM_URL } from '../constants';
 
 export const metadata: Metadata = {
   title: `Media - ${ARTIST_NAME}`,
@@ -19,20 +16,7 @@ export const metadata: Metadata = {
 export default function MediaPage() {
   return (
     <>
-      <section className='relative min-h-[45vh] flex items-end overflow-hidden'>
-        <Image
-          src={`${BLOB_STORAGE_URL}/gallery/DSC00985.jpeg`}
-          alt=''
-          fill
-          priority
-          sizes='100vw'
-          className='object-cover object-[50%_30%] grayscale'
-        />
-        <div className='absolute inset-0 bg-gradient-to-b from-neutral-950/40 to-neutral-950' />
-        <div className='relative w-full max-w-4xl mx-auto px-6 pb-10'>
-          <h1 className='text-5xl font-bold tracking-tight'>Media</h1>
-        </div>
-      </section>
+      <PageHero title='Media' photo='DSC00985.jpeg' position='50% 30%' />
 
       <section className='max-w-4xl mx-auto px-6 pt-8 pb-20'>
         <h2 className='text-3xl font-semibold mb-8'>Follow Takoda</h2>
