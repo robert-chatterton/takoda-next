@@ -21,7 +21,8 @@ export const FACEBOOK =
   'https://www.facebook.com/people/Takoda-Dionne/61573557910394/';
 export const EMAIL = 'takodadionnemusic@gmail.com';
 // TODO(robbie): paste the Google Form link here. The inquiry section on the
-// media page stays hidden while this is empty.
+// media page stays hidden while this is empty, and the footer link goes to the
+// contact page instead.
 export const INQUIRY_FORM_URL: string = '';
 export const LINKTREE = 'https://linktr.ee/takodadionne';
 

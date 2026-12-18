@@ -2,31 +2,18 @@ import Link from 'next/link';
 import './globals.css';
 import type { Metadata } from 'next';
 import { ARTIST_NAME, LOWER_ARTIST_NAME } from './constants';
-import {
-  Music,
-  MicVocal,
-  UserRound,
-  Image as ImageIcon,
-  Share2,
-} from 'lucide-react';
 import localFont from 'next/font/local';
 import { Banner } from './components/Banner';
+import { Footer } from './components/Footer';
 import { MobileMenu } from './components/MobileMenu';
-
-const NAV_LINKS = [
-  { href: '/music', label: 'music', icon: Music },
-  { href: '/upcoming-shows', label: 'upcoming shows', icon: MicVocal },
-  { href: '/gallery', label: 'gallery', icon: ImageIcon },
-  { href: '/media', label: 'media', icon: Share2 },
-  { href: '/bio', label: 'bio', icon: UserRound },
-];
+import { NAV_LINKS } from './nav';
 
 const STACK_SANS_FONT = localFont({
   src: './fonts/StackSansHeadline-VariableFont_wght.ttf',
 });
 
 export const metadata: Metadata = {
-  title: `${ARTIST_NAME} - Live Looping Musician`,
+  title: `${ARTIST_NAME} - Award Winning Singer-Songwriter`,
   description: `Official website for ${ARTIST_NAME} - Music, upcoming shows, and live looping performances.`,
 };
 
@@ -78,6 +65,7 @@ export default function RootLayout({
         <div className='flex-1 flex flex-col pt-16'>
           <Banner />
           <main className='flex-1'>{children}</main>
+          <Footer />
         </div>
       </body>
     </html>
