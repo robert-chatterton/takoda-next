@@ -1,15 +1,19 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Award as AwardIcon } from 'lucide-react';
 import { AWARDS } from '../awards';
 import { IconLink } from '../components/IconLink';
 import { SocialCards } from '../components/SocialLinks';
-import { ARTIST_NAME, BLOB_STORAGE_URL } from '../constants';
-import { InquiryForm } from './InquiryForm';
+import {
+  ARTIST_NAME,
+  BLOB_STORAGE_URL,
+  INQUIRY_FORM_URL,
+} from '../constants';
 
 export const metadata: Metadata = {
   title: `Media - ${ARTIST_NAME}`,
-  description: `Follow ${ARTIST_NAME}, see awards, and send an inquiry.`,
+  description: `Follow ${ARTIST_NAME} and see awards.`,
 };
 
 export default function MediaPage() {
@@ -77,10 +81,22 @@ export default function MediaPage() {
         </ul>
       </section>
 
-      <section className='max-w-4xl mx-auto px-6 py-20 border-t border-neutral-900'>
-        <h2 className='text-3xl font-semibold mb-8'>Send an inquiry</h2>
-        <InquiryForm />
-      </section>
+      {INQUIRY_FORM_URL && (
+        <section className='max-w-4xl mx-auto px-6 py-20 border-t border-neutral-900'>
+          <h2 className='text-3xl font-semibold mb-4'>Send an inquiry</h2>
+          <p className='text-lg text-neutral-400 mb-8'>
+            For bookings, festivals, press and anything else.
+          </p>
+          <Link
+            href={INQUIRY_FORM_URL}
+            target='_blank'
+            rel='noreferrer'
+            className='inline-block px-8 py-4 bg-neutral-100 text-neutral-950 font-semibold hover:bg-white transition-colors'
+          >
+            Open the inquiry form
+          </Link>
+        </section>
+      )}
     </>
   );
 }
