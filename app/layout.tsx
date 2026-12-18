@@ -2,9 +2,24 @@ import Link from 'next/link';
 import './globals.css';
 import type { Metadata } from 'next';
 import { ARTIST_NAME, LOWER_ARTIST_NAME } from './constants';
-import { Music, MicVocal, UserRound, Image as ImageIcon } from 'lucide-react';
+import {
+  Music,
+  MicVocal,
+  UserRound,
+  Image as ImageIcon,
+  Share2,
+} from 'lucide-react';
 import localFont from 'next/font/local';
 import { Banner } from './components/Banner';
+import { MobileMenu } from './components/MobileMenu';
+
+const NAV_LINKS = [
+  { href: '/music', label: 'music', icon: Music },
+  { href: '/upcoming-shows', label: 'upcoming shows', icon: MicVocal },
+  { href: '/gallery', label: 'gallery', icon: ImageIcon },
+  { href: '/media', label: 'media', icon: Share2 },
+  { href: '/bio', label: 'bio', icon: UserRound },
+];
 
 const STACK_SANS_FONT = localFont({
   src: './fonts/StackSansHeadline-VariableFont_wght.ttf',
@@ -35,42 +50,29 @@ export default function RootLayout({
             >
               {LOWER_ARTIST_NAME}
             </Link>
-            <div className='hidden md:flex gap-8'>
-              <Link
-                href='/music'
-                className='flex flex-row items-center gap-1 text-neutral-100 opacity-70 hover:opacity-100 transition-opacity text-sm'
-              >
-                <Music className='w-4 h-4' />
-                music
-              </Link>
-              <Link
-                href='/upcoming-shows'
-                className='flex flex-row items-center gap-1 text-neutral-100 opacity-70 hover:opacity-100 transition-opacity text-sm'
-              >
-                <MicVocal className='w-4 h-4' />
-                upcoming shows
-              </Link>
-              <Link
-                href='/gallery'
-                className='flex flex-row items-center gap-1 text-neutral-100 opacity-70 hover:opacity-100 transition-opacity text-sm'
-              >
-                <ImageIcon className='w-4 h-4' />
-                gallery
-              </Link>
-              <Link
-                href='/bio'
-                className='flex flex-row items-center gap-1 text-neutral-100 opacity-70 hover:opacity-100 transition-opacity text-sm'
-              >
-                <UserRound className='w-4 h-4' />
-                bio
-              </Link>
+            <div className='hidden md:flex gap-6 lg:gap-8'>
+              {NAV_LINKS.map(({ href, label, icon: Icon }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className='flex flex-row items-center gap-1 text-neutral-100 opacity-70 hover:opacity-100 transition-opacity text-sm whitespace-nowrap'
+                >
+                  <Icon className='w-4 h-4' />
+                  {label}
+                </Link>
+              ))}
             </div>
-            <Link
-              href='/contact'
-              className='px-4 py-2 border border-neutral-700 text-neutral-100 opacity-70 hover:opacity-100 transition-opacity text-sm'
-            >
-              contact
-            </Link>
+            <div className='flex items-center gap-4'>
+              <Link
+                href='/contact'
+                className='px-4 py-2 border border-neutral-700 text-neutral-100 opacity-70 hover:opacity-100 transition-opacity text-sm'
+              >
+                contact
+              </Link>
+              <MobileMenu
+                links={NAV_LINKS.map(({ href, label }) => ({ href, label }))}
+              />
+            </div>
           </nav>
         </header>
         <div className='flex-1 flex flex-col pt-16'>

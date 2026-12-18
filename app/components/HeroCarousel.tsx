@@ -4,6 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { BLOB_STORAGE_URL, LOWER_ARTIST_NAME } from '../constants';
+import { SocialIconRow } from './SocialLinks';
 
 export function HeroCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -64,11 +65,8 @@ export function HeroCarousel() {
         >
           {LOWER_ARTIST_NAME}
         </h1>
-        <p className='text-xl md:text-2xl text-neutral-400 mb-10 font-thin tracking-tight mx-20 rounded-lg p-2 backdrop-blur-sm'>
-          live looping singer-songwriter based in{' '}
-          <span className='text-neutral-200 font-semibold'>
-            bar harbor, maine
-          </span>
+        <p className='text-xl md:text-2xl text-neutral-400 mb-10 font-thin tracking-tight rounded-lg p-2 backdrop-blur-sm'>
+          award winning singer-songwriter
         </p>
         <div className='flex flex-col sm:flex-row gap-4 justify-center'>
           <Link
@@ -83,6 +81,9 @@ export function HeroCarousel() {
           >
             shows
           </Link>
+        </div>
+        <div className='mt-8'>
+          <SocialIconRow />
         </div>
       </div>
     </section>

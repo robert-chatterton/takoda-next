@@ -19,7 +19,7 @@ export const INSTAGRAM = 'https://www.instagram.com/takodadionne/';
 export const TIKTOK = 'https://www.tiktok.com/@takodadionne';
 export const FACEBOOK =
   'https://www.facebook.com/people/Takoda-Dionne/61573557910394/';
-export const EMAIL = 'takodadionne@gmail.com';
+export const EMAIL = 'takodadionnemusic@gmail.com';
 export const LINKTREE = 'https://linktr.ee/takodadionne';
 
 export const BLOB_STORAGE_URL =

@@ -42,17 +42,22 @@ export default function BioPage() {
         </div>
         <h2 className='text-xl font-semibold indent-0'>About</h2>
         <p className='text-neutral-400 leading-relaxed'>
+          Takoda Dionne is an 18 year old award winning live-looping singer-
+          songwriter born and raised on the coast of Maine.
+        </p>
+        <p className='text-neutral-400 leading-relaxed'>
           Takoda&apos;s love of music began as a young child listening to a
-          variety genres including anything from classic country to grunge to
+          variety of genres including anything from classic country to grunge to
           80&apos;s rap and dance music. He began exploring playing various
           instruments as a homeschooler with a ukulele but didn&apos;t get
-          serious about it until middle school when he learned electric bass
-          during a rock band class. Acoustic guitar was the natural progression
-          and he quickly realized that he had a talent for it. Being a shy kid
-          he wasn&apos;t comfortable singing in public but after he joined
-          chorus in middle school he honed his singing skills and tried his hand
-          at songwriting. He wrote his first song in middle school about the
-          challenges of being noticed by someone who doesn&apos;t see you.
+          serious about music until middle school when he learned to play the
+          electric bass during a rock band class. Acoustic guitar was the
+          natural progression and he quickly realized that he had a talent for
+          it. Being a shy kid he wasn&apos;t comfortable singing in public but
+          after he joined chorus in middle school, he honed his singing skills
+          and tried his hand at songwriting. He wrote his first song in middle
+          school about the challenges of being noticed by someone who
+          doesn&apos;t see you.
         </p>
         <Image
           src={`${BLOB_STORAGE_URL}/gallery/IMG_2499.jpeg`}
@@ -70,11 +75,11 @@ export default function BioPage() {
         <p className='text-neutral-400 leading-relaxed'>
           Once he began practicing the guitar consistently in 2020 his father
           gifted him a little Martin guitar and loop pedal. Takoda had just
-          discovered Ed Sheeran and the COVID-19 Pandemic had everyone
-          sheltering in place. Takoda took advantage of this time to pour his
-          soul into practicing guitar and learning how to use the looper to
-          create a band sound to support his vocals in the songs he was
-          learning. Once his closest brother left for college in 2021 Takoda
+          discovered Ed Sheeran and the Covid 19 Pandemic was in full swing and
+          had everyone sheltering in place. Takoda took advantage of this time
+          to pour his soul into practicing guitar and learning how to use a
+          looper to create a full sound to support his vocals in the songs he
+          was learning. Once his closest brother left for college in 2021 Takoda
           spent most of his free time singing and playing guitar. He continued
           to work on songwriting and wrote his first looping song at 14.
         </p>
@@ -106,22 +111,36 @@ export default function BioPage() {
           <span className='text-neutral-500 text-sm'>{quotes[2].outlet}</span>
         </div>
         <p className='text-neutral-400 leading-relaxed'>
-          Takoda layers acoustic and electric guitar, piano and he adds his
-          fiery vocals and layered harmonies to create the sound of a
-          multi-instrumental band with multiple singers. His music is always
-          live with nothing pre-recorded. His live shows include a curated
-          selection of covers and originals, both live looped and acoustic.
-          Takoda&apos;s original music is a thoughtful blend of pop, rock and
-          folk with honest lyrics and his impressive live performances are
-          celebrated technical musical skills.
+          Takoda graduated from high school in 2026 and was accepted to Berklee
+          College of Music in Boston. He decided to take a gap year and continue
+          playing gigs, writing new songs and take an online business of music
+          course from Berklee. By the end of 2026 he will have played 170 this
+          year for a total of 370 plus shows in the last 3 years. Takoda was
+          awarded the &lsquo;Rising Star Maine&rsquo; award at the 2026 New
+          England Music Awards and was nominated for &lsquo;Best International
+          Solo Act&rsquo; in Dec 2026 by the Grassroots Music Awards in the UK.
         </p>
         <p className='text-neutral-400 leading-relaxed'>
-          He released his first live recorded original music in early 2025 and
-          expanded into studio recording in November 2025 at This Sounds Good
-          studio in southern Maine with Jonathan Wyman producing, mixing and
-          recording and mastering by Adam Ayan at Ayan Mastering. Five studio
-          produced singles and an EP will be released in 2026. His original
-          music can be found on all major streaming platforms.
+          For his looping songs Takoda layers guitar, piano, main vocals and
+          layered harmonies to create the sound of a multi-instrumental band
+          with multiple singers. His music is always live at performances with
+          nothing pre-recorded. His live shows include a curated selection of
+          covers and originals and Takoda also performs songs with only an
+          acoustic or electric guitar or keyboard. Takoda&apos;s original music
+          is a thoughtful blend of pop, rock and folk with honest lyrics and his
+          impressive live performances are celebrated for his technical musical
+          skills.
+        </p>
+        <p className='text-neutral-400 leading-relaxed'>
+          Takoda&apos;s original music can be found on all major streaming
+          platforms. He released his first live recorded original music in early
+          2025 and expanded into studio recording in November 2025 at This
+          Sounds Good studio in southern Maine with Jonathan Wyman producing,
+          mixing and recording and mastering by Adam Ayan at Ayan Mastering.
+          Five studio produced singles and an EP &lsquo;Prologue&rsquo; were
+          released in 2026. Takoda is headed back to the studio in early 2027
+          and is hoping to release several singles and a full length album in
+          late 2027.
         </p>
         <div className='pb-6 border-b border-neutral-900 last:border-0 last:pb-0'>
           <p className='text-neutral-300 mt-1 italic'>
@@ -135,7 +154,32 @@ export default function BioPage() {
         <h2 className='text-xl font-semibold indent-0'>
           Interviews & Media Appearances
         </h2>
+        <iframe
+          src='https://player.captivate.fm/episode/73cdfd29-8e8b-46ed-9874-e2f201b36d98/'
+          title='Takoda Dionne on the Music of America Podcast'
+          allow='clipboard-write'
+          loading='lazy'
+          className='w-full h-[200px] rounded-md mb-2'
+        />
         <ul className='ml-6 list-disc flex flex-col gap-4'>
+          <li>
+            <IconLink
+              title={
+                "Bar Harbor Story: Bar Harbor's Rising Star Built One Gig, One Song, at a Time"
+              }
+              newPage
+              href={
+                'https://barharborstory.substack.com/p/bar-harbors-rising-star-built-one'
+              }
+            />
+          </li>
+          <li>
+            <IconLink
+              title={'2026 New England Music Awards winners'}
+              newPage
+              href={'https://nemusicawards.com/#recentWinners'}
+            />
+          </li>
           <li>
             <IconLink
               title={'MDI Islander Feature'}

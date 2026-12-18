@@ -1,4 +1,13 @@
+// The first three images are also the gallery preview on the home page. Jessica
+// asked for a variety there: one guitar, one piano and one bar/crowd shot.
+//
+// TODO(robbie): upload these to gallery/, then uncomment and remove
+// 'DSC01191.JPEG' (the old first picture). Also move a guitar photo to the top,
+// since none of the new ones is a guitar close-up ('DSC00985.jpeg' is one).
 export const GALLERY_IMAGES = [
+  // 'IMG_5410.JPEG', // piano
+  // 'IMG_9178.jpeg', // bar/crowd
+  // 'IMG_5357.JPEG', // Rising Star award
   'DSC01191.JPEG',
   'IMG_7930.jpeg',
   'IMG_4208_50.jpeg',
