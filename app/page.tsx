@@ -1,10 +1,10 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { RELEASES } from './releases';
 import { ReleaseLink } from './components/ReleaseLink';
 import { HeroCarousel } from './components/HeroCarousel';
 import { BLOB_STORAGE_URL, YOUTUBE_EMBED } from './constants';
 import { GALLERY_IMAGES } from './gallery';
+import { ABOUT_PHOTO, HOME_PHOTOS } from './photos';
 import { IconLink } from './components/IconLink';
 
 export default function Home() {
@@ -16,23 +16,36 @@ export default function Home() {
       <section className='max-w-4xl mx-auto px-6 py-24'>
         <h2 className='text-3xl font-semibold mb-10'>Latest Releases</h2>
         <div className='grid md:grid-cols-3 gap-8'>
-          {RELEASES.slice(0, 5).map((release, idx) => (
+          {RELEASES.slice(0, 3).map((release, idx) => (
             <ReleaseLink key={idx} release={release} />
           ))}
-
-          <Link href='/music' className='group block cursor-pointer'>
-            <div className='aspect-square bg-neutral-900 mb-6 group-hover:bg-neutral-800 transition-colors relative overflow-hidden flex items-center justify-center'>
-              <span className='text-neutral-500 text-sm font-medium'>
-                See more of my music
-              </span>
-            </div>
-            <h3 className='font-medium text-xl'>Listen Now</h3>
-            <p className='text-neutral-500 mt-2 text-sm'>
-              Spotify • Apple Music • Bandcamp & more
-            </p>
-          </Link>
+        </div>
+        <div className='mt-10'>
+          <IconLink href={'/music'} title={'See more of my music'} />
         </div>
       </section>
+
+      {/* Photos */}
+      {HOME_PHOTOS.length > 0 && (
+        <section className='max-w-4xl mx-auto px-6 pb-24'>
+          <div className='grid grid-cols-2 gap-4 md:gap-6'>
+            {HOME_PHOTOS.map((photo) => (
+              <div
+                key={photo}
+                className='relative aspect-[3/4] overflow-hidden rounded-lg bg-neutral-900'
+              >
+                <Image
+                  src={`${BLOB_STORAGE_URL}/gallery/${photo}`}
+                  alt='Takoda Dionne'
+                  fill
+                  sizes='(min-width: 896px) 424px, 50vw'
+                  className='object-cover'
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Featured Video */}
       <section className='max-w-4xl mx-auto px-6 py-24 border-t border-neutral-900'>
@@ -53,36 +66,31 @@ export default function Home() {
         <h2 className='text-3xl font-semibold mb-10'>About Takoda</h2>
         <div className='bg-neutral-900/50 rounded-lg p-8'>
           <p className='text-lg text-neutral-300 mb-6 leading-relaxed'>
-            Takoda Dionne is a live-looping singer-songwriter from the coast of
-            Maine performing originals and a variety of pop classics and rock
-            favorites. Using live looping to layer vocals and instruments in
-            real time, Takoda creates a full, energetic sound that blends
-            familiar songs with his own unique sound.
-          </p>
-          <p className='text-lg text-neutral-300 mb-6 leading-relaxed'>
-            He plays a curated selection of covers and originals, both live
-            looped and acoustic, using guitar and piano. Takoda&apos;s music is
-            a thoughtful blend of pop, rock, folk and hip-hop with honest
-            lyrics. His impressive live performances are celebrated for his
-            songwriting ability and technical musical skills.
+            Takoda Dionne is an award winning 18 year old singer-songwriter,
+            live-looper and recording artist born and raised in Bar Harbor,
+            Maine. He began writing music at 14 and performing live in 2024 at
+            the age of 16. Using live looping he layers vocals, guitar and piano
+            in real time to create a full, energetic sound. His covers blend
+            familiar songs with his own unique sound and Takoda&apos;s original
+            music is a thoughtful blend of pop, rock and folk. He released his
+            first EP &lsquo;Prologue&rsquo; with 5 singles in 2026 and his music
+            is available on all major streaming platforms and on CD at
+            performances.
           </p>
           <Image
-            src={`${BLOB_STORAGE_URL}/gallery/DSC00743.JPG`}
-            alt=''
-            width={200}
-            height={400}
-            className='rounded-lg mb-6 overflow-hidden w-full max-w-md mx-auto grayscale'
+            src={`${BLOB_STORAGE_URL}/gallery/${ABOUT_PHOTO}`}
+            alt='Takoda Dionne'
+            width={400}
+            height={800}
+            className='rounded-lg mb-6 overflow-hidden w-full max-w-md mx-auto'
           />
-          <p className='text-lg text-neutral-300 mb-6 leading-relaxed'>
-            Takoda layers acoustic guitar, percussion, bass and vocals using a
-            single guitar and piano. He adds his fiery vocals and layered
-            harmonies to create the sound of a multi-instrumental band with
-            multiple singers. His music is always live with nothing
-            pre-recorded.
-          </p>
-          <p className='text-lg text-neutral-300 mb-6 leading-relaxed'>
-            Takoda is a tireless performer who performs a two hour concert with
-            enthusiasm and effortless charm. Catch him if you can!
+          <p className='text-lg text-neutral-300 leading-relaxed'>
+            By the end of 2026 he will have performed more than 370 live shows
+            and won the &lsquo;Rising Star Maine&rsquo; award at the 2026 New
+            England Music Awards in November 2026. He was also nominated for
+            &lsquo;Best International Solo Act&rsquo; by the Grassroots Music
+            Awards to take place on Jan 21, 2027 in London, England. He will be
+            releasing new music in 2027, so stay tuned!
           </p>
         </div>
       </section>

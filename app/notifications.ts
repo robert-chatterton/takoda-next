@@ -18,4 +18,13 @@ export const NOTIFICATIONS: SiteNotification[] = [
     startDate: '2026-09-01',
     endDate: '2026-10-10',
   },
+  {
+    id: 'ne-rising-star-winner',
+    message:
+      'Awarded Rising Star of Maine at the 2026 New England Music Awards!',
+    href: 'https://nemusicawards.com/#recentWinners',
+    linkLabel: 'See the winners',
+    startDate: '2026-11-22',
+    endDate: '2027-01-31',
+  },
 ];

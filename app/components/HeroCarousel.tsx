@@ -4,6 +4,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { BLOB_STORAGE_URL, LOWER_ARTIST_NAME } from '../constants';
+import { NAV_LINKS } from '../nav';
+import { SocialIconRow } from './SocialLinks';
 
 export function HeroCarousel() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -64,25 +66,25 @@ export function HeroCarousel() {
         >
           {LOWER_ARTIST_NAME}
         </h1>
-        <p className='text-xl md:text-2xl text-neutral-400 mb-10 font-thin tracking-tight mx-20 rounded-lg p-2 backdrop-blur-sm'>
-          live looping singer-songwriter based in{' '}
-          <span className='text-neutral-200 font-semibold'>
-            bar harbor, maine
-          </span>
+        <p className='w-fit mx-auto px-5 py-2 rounded-lg text-xl md:text-2xl text-neutral-200 tracking-tight bg-neutral-950/50 backdrop-blur-sm'>
+          award winning singer-songwriter
         </p>
-        <div className='flex flex-col sm:flex-row gap-4 justify-center'>
-          <Link
-            href='/music'
-            className='backdrop-blur-sm px-8 py-4 border border-neutral-700 text-neutral-100 opacity-70 hover:opacity-100 transition-opacity'
-          >
-            music
-          </Link>
-          <Link
-            href='/upcoming-shows'
-            className='backdrop-blur-sm px-8 py-4 border border-neutral-700 text-neutral-100 opacity-70 hover:opacity-100 transition-opacity'
-          >
-            shows
-          </Link>
+        {/* Phones only: on larger screens the top nav already shows these. */}
+        <div className='mt-10 grid grid-cols-2 gap-3 md:hidden'>
+          {[...NAV_LINKS, { href: '/contact', label: 'contact' }].map(
+            ({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className='py-4 border border-neutral-600 text-neutral-100 bg-neutral-950/40 backdrop-blur-sm'
+              >
+                {label}
+              </Link>
+            )
+          )}
+        </div>
+        <div className='mt-8'>
+          <SocialIconRow />
         </div>
       </div>
     </section>

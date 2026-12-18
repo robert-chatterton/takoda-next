@@ -1,5 +1,10 @@
+// The first three images are also the gallery preview on the home page. Jessica
+// asked for a variety there: one guitar, one piano and one bar/crowd shot.
 export const GALLERY_IMAGES = [
-  'DSC01191.JPEG',
+  'DSC00985.jpeg', // guitar
+  'IMG_5410.JPEG', // piano
+  'IMG_9178.jpeg', // bar/crowd
+  'IMG_5357.JPEG', // Rising Star award
   'IMG_7930.jpeg',
   'IMG_4208_50.jpeg',
   'IMG_2561.jpeg',
@@ -20,7 +25,6 @@ export const GALLERY_IMAGES = [
   'DSC00608.jpeg',
   'IMG_1079.jpeg',
   'DSC00416.jpeg',
-  'DSC00985.jpeg',
   'DSC00450.jpeg',
   'DSC00743.JPG',
   'DSC01008.jpeg',
